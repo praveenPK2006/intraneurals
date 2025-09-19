@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intraneurals - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <h2>Welcome to Intraneurals Course</h2>
+    <button onclick="logout()">Logout</button>
+
+    <h3>Recorded Sessions</h3>
+
+    <!-- Example Google Drive Videos -->
+    <div class="video-list">
+      <h4>Session 1</h4>
+      <iframe src="https://drive.google.com/file/d/VIDEO_ID_1/preview" 
+        width="640" height="360" allow="autoplay"></iframe>
+
+      <h4>Session 2</h4>
+      <iframe src="https://drive.google.com/file/d/1y8WDQOR4uLUU54R74bEDc6c5XyU7vfnn/view?usp=drive_link" 
+        width="640" height="360" allow="autoplay"></iframe>
+
+      <h4>Session 3</h4>
+      <iframe src="https://drive.google.com/file/d/VIDEO_ID_3/preview" 
+        width="640" height="360" allow="autoplay"></iframe>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <script src="firebase-config.js"></script>
+
+  <script>
+    // Redirect if user not logged in
+    auth.onAuthStateChanged(user => {
+      if (!user) {
+        window.location.href = "index.html";
+      }
+    });
+
+    function logout() {
+      auth.signOut().then(() => {
+        window.location.href = "index.html";
+      });
+    }
+  </script>
+</body>
+</html>
